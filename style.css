@@ -9,3 +9,9 @@ ul{padding-left:22px}li{margin:9px 0}code{background:var(--code);padding:1px 5px
 .pill{display:inline-block;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:1px 8px;border-radius:999px;border:1px solid;margin-left:4px;background:rgba(255,255,255,.35)}
 .pill.sec{color:#9b2c22;border-color:#d9a79f}.pill.oss{color:#2d6a43;border-color:#a8c7b0}.pill.math{color:#5d3a8c;border-color:#c4b2dc}.pill.agents{color:#8a5200;border-color:#dcc08b}.pill.pol{color:#1f5f7d;border-color:#a3c5d3}.pill.x{color:var(--mut);border-color:var(--line)}
 .links a{margin-right:16px}.back{margin:0 0 18px}
+
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .brand{font-weight:700;color:var(--fg);border:0}.top nav a{margin-left:18px;font:15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--mut);border:0}.top nav a:hover{color:var(--link)}
+@media(max-width:560px){.top nav a{margin:0 14px 0 0}.top{padding:10px 16px}}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
