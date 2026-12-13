@@ -31,7 +31,7 @@ def parse(p):
         k,v=l.split(':',1); fm[k.strip()]=v.strip()
     fm['body']=m.group(2).strip(); fm['slug']=p.stem; return fm
 CSS=open(ROOT/'style.css').read()
-NAV='<header class="top"><a class="brand" href="{r}index.html">Rohit Gollarahalli</a><nav><a href="{r}index.html#projects">Projects</a><a href="{r}index.html#open-source">Open source</a><a href="{r}index.html#writing">Writing</a><a href="{r}resume.html">Resume</a><a href="{r}index.html#beyond">Beyond code</a><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a></nav></header>'
+NAV='<header class="top"><a class="brand" href="{r}index.html">Rohit Gollarahalli</a><nav><a href="{r}projects.html">Projects</a><a href="{r}writing.html">Writing</a><a href="{r}about.html">About</a><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a></nav></header>'
 def page(title,body,desc='',r=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><style>{CSS}</style></head><body>{NAV.format(r=r)}<main>{body}</main></body></html>'''
 posts=sorted([parse(p) for p in (ROOT/'posts').glob('*.md')],key=lambda x:x['date'],reverse=True)
@@ -40,11 +40,12 @@ def pill(t): return f'<span class="pill {tagcls.get(t.strip(),"x")}">{esc(t.stri
 home=open(ROOT/'home.html').read()
 items=''.join(f'<li><a href="posts/{p["slug"]}.html"><b>{esc(p["title"])}</b></a> {"".join(pill(t) for t in p["tags"].split(","))}<br><span class="meta">{p["date"]}</span></li>' for p in posts)
 (OUT/'posts').mkdir(parents=True,exist_ok=True)
-(OUT/'index.html').write_text(page('Rohit Gollarahalli',home.replace('{{POSTS}}',items),'Rohit Gollarahalli: software engineer building MCP security tools.'))
+(OUT/'index.html').write_text(page('Rohit Gollarahalli',home,'Rohit Gollarahalli: engineering lead and developer of mcpx, Toronto.'))
+for nm,ttl in [('projects','Projects'),('writing','Writing'),('about','About')]:
+    t=open(ROOT/(nm+'.html')).read().replace('{{POSTS}}',items)
+    (OUT/(nm+'.html')).write_text(page(ttl+' · Rohit Gollarahalli',t,ttl))
 for p in posts:
     b=f'<p class="back"><a href="../index.html">&larr; Rohit Gollarahalli</a></p><h1>{esc(p["title"])}</h1><p class="meta">{p["date"]} &middot; {"".join(pill(t) for t in p["tags"].split(","))}</p>{md(p["body"])}<p class="meta">Also on X: <a href="{p["source"]}">{p["source"]}</a></p>'
     (OUT/'posts'/f'{p["slug"]}.html').write_text(page(p['title']+' · Rohit Gollarahalli',b,p['title'],'../'))
 import shutil; shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
-res=open(ROOT/'resume.html').read()
-(OUT/'resume.html').write_text(page('Resume · Rohit Gollarahalli',res,'Resume: Rohit Gollarahalli, engineering lead, Toronto.'))
 print('built',len(posts),'posts')

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rohit Gollarahalli</title><meta name="description" content="Rohit Gollarahalli: software engineer building MCP security tools."><style>/* old-paper theme */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rohit Gollarahalli</title><meta name="description" content="Rohit Gollarahalli: engineering lead and developer of mcpx, Toronto."><style>/* old-paper theme */
 :root{--bg:#f3ead3;--fg:#2e2416;--mut:#6f6048;--link:#8a3b12;--line:#d6c7a4;--code:#eadfc2}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif}
 main{max-width:760px;margin:0 auto;padding:44px 22px 90px}
@@ -21,34 +21,14 @@ h3{font-size:18px;margin:22px 0 4px}h3 .meta{font-weight:400;font-size:14.5px;di
 body[data-v="tl"] .em,body[data-v="em"] .tl{display:none}
 .tech{font-size:14px}.skills{list-style:none;padding-left:0}
 @media print{.top,.toggle,.back{display:none}body{background:#fff}main{padding:0}}
-</style></head><body><header class="top"><a class="brand" href="index.html">Rohit Gollarahalli</a><nav><a href="index.html#projects">Projects</a><a href="index.html#open-source">Open source</a><a href="index.html#writing">Writing</a><a href="resume.html">Resume</a><a href="index.html#beyond">Beyond code</a><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a></nav></header><main><h1>Rohit Gollarahalli</h1>
+.tiles{list-style:none;padding:0;margin:24px 0}.tiles li{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:6px}.tiles a{font-size:19px}
+</style></head><body><header class="top"><a class="brand" href="index.html">Rohit Gollarahalli</a><nav><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="about.html">About</a><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a></nav></header><main><h1>Rohit Gollarahalli</h1>
 <p class="sub">Toronto, Canada</p>
-<p class="links meta"><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a><a href="https://www.linkedin.com/in/rohitgollarahalli/">LinkedIn</a><a href="resume.html">Resume</a></p>
-
-<h2>About</h2>
-<p>I build small developer tools: single binaries over clusters, clear docs over clever code, things you can run in five minutes. I work in Go, Rust and Python, and lately on security for the Model Context Protocol (MCP) ecosystem.</p>
-<p>Engineering lead with 10+ years across healthcare, fleet management, advertising and automotive; currently a Technical Lead at Geotab. <a href="resume.html">See the resume</a>. I'm always glad to hear from people working on agent security: find me on LinkedIn or X.</p>
-
-<h2 id="projects">Projects</h2>
-<ul>
-<li><b><a href="https://github.com/rohitgollarahalli/mcpx">mcpx</a></b>: an open-source security gateway and scanner for MCP servers. <code>mcpx scan</code> reads your MCP configs and flags hidden Unicode, prompt injection, tool shadowing and data exfiltration. The gateway adds auth, per-tool policy, rate limits, an audit log and tool-change detection. One binary, one YAML file, MIT. <a href="posts/2026-12-13-i-pointed-a-scanner-at-two-malicious-mcp-servers.html">Read the write-up</a></li>
-<li><b><a href="https://github.com/rohitgollarahalli/querywise">querywise</a></b>: an AI-powered terminal database client in Rust that runs fully offline with Ollama.</li>
-<li><b><a href="https://github.com/rohitgollarahalli/claude-skills">claude-skills</a></b>: a curated set of Agent Skills for software engineering and product work.</li>
+<p>I build small developer tools. Lately I work on security for the Model Context Protocol (MCP): <a href="https://github.com/rohitgollarahalli/mcpx">mcpx</a>, an open-source gateway and scanner for MCP servers.</p>
+<ul class="tiles">
+<li><a href="projects.html"><b>Projects</b></a><br><span class="meta">mcpx, querywise, claude-skills, and four merged open-source PRs.</span></li>
+<li><a href="writing.html"><b>Writing</b></a><br><span class="meta">Long-form posts, starting with what mcpx found in two malicious MCP servers.</span></li>
+<li><a href="about.html"><b>About and contact</b></a><br><span class="meta">A bit more about me, and how to reach me.</span></li>
 </ul>
-
-<h2 id="open-source">Open source contributions</h2>
-<p class="meta">Merged pull requests, linked to the PR.</p>
-<ul>
-<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/130">cisco-ai-defense/skill-scanner #130</a>: fixed a dataflow fixpoint that did not converge on large files (June 2026).</li>
-<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/128">cisco-ai-defense/skill-scanner #128</a>: discover symlinked skill directories in recursive scans (June 2026).</li>
-<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/118">cisco-ai-defense/skill-scanner #118</a>: emit scan-root-relative artifact URIs in SARIF output (June 2026).</li>
-<li><a href="https://github.com/stylelint/stylelint/pull/8468">stylelint/stylelint #8468</a>: fixed <code>custom-property-pattern</code> false negatives for <code>@property</code> preludes (March 2025).</li>
-</ul>
-
-<h2 id="writing">Writing</h2>
-<p class="meta">Long-form posts. Each links to its original on X.</p>
-<ul><li><a href="posts/2026-12-13-i-pointed-a-scanner-at-two-malicious-mcp-servers.html"><b>I pointed a scanner at two MCP servers I built to be malicious</b></a> <span class="pill sec">AI security</span><span class="pill oss">Open source</span><br><span class="meta">2026-12-13</span></li></ul>
-
-<h2 id="beyond">Beyond code</h2>
-<p>Outside work I play pickleball and swim.</p>
+<p class="links meta"><a href="https://www.linkedin.com/in/rohitgollarahalli/">LinkedIn</a><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a></p>
 </main></body></html>

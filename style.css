@@ -21,3 +21,4 @@ h3{font-size:18px;margin:22px 0 4px}h3 .meta{font-weight:400;font-size:14.5px;di
 body[data-v="tl"] .em,body[data-v="em"] .tl{display:none}
 .tech{font-size:14px}.skills{list-style:none;padding-left:0}
 @media print{.top,.toggle,.back{display:none}body{background:#fff}main{padding:0}}
+.tiles{list-style:none;padding:0;margin:24px 0}.tiles li{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:6px}.tiles a{font-size:19px}

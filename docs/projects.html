@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects · Rohit Gollarahalli</title><meta name="description" content="Projects"><style>/* old-paper theme */
+:root{--bg:#f3ead3;--fg:#2e2416;--mut:#6f6048;--link:#8a3b12;--line:#d6c7a4;--code:#eadfc2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif}
+main{max-width:760px;margin:0 auto;padding:44px 22px 90px}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(138,59,18,.28)}a:hover{border-bottom-color:var(--link)}
+h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.3px}h2{font-size:22px;margin:36px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#5b3a1c;font-weight:700}
+.meta{color:var(--mut);font-size:15px}.sub{color:var(--mut);margin:0 0 6px}
+ul{padding-left:22px}li{margin:9px 0}code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Menlo,Consolas,monospace}
+.pill{display:inline-block;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:1px 8px;border-radius:999px;border:1px solid;margin-left:4px;background:rgba(255,255,255,.35)}
+.pill.sec{color:#9b2c22;border-color:#d9a79f}.pill.oss{color:#2d6a43;border-color:#a8c7b0}.pill.math{color:#5d3a8c;border-color:#c4b2dc}.pill.agents{color:#8a5200;border-color:#dcc08b}.pill.pol{color:#1f5f7d;border-color:#a3c5d3}.pill.x{color:var(--mut);border-color:var(--line)}
+.links a{margin-right:16px}.back{margin:0 0 18px}
+
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .brand{font-weight:700;color:var(--fg);border:0}.top nav a{margin-left:18px;font:15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--mut);border:0}.top nav a:hover{color:var(--link)}
+@media(max-width:560px){.top nav a{margin:0 14px 0 0}.top{padding:10px 16px}}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+h3{font-size:18px;margin:22px 0 4px}h3 .meta{font-weight:400;font-size:14.5px;display:block}
+
+.toggle{margin:18px 0 4px}.toggle button{font:14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin-left:8px;padding:5px 14px;border:1px solid var(--link);background:transparent;color:var(--link);border-radius:999px;cursor:pointer}.toggle button.on{background:var(--link);color:var(--bg)}
+body[data-v="tl"] .em,body[data-v="em"] .tl{display:none}
+.tech{font-size:14px}.skills{list-style:none;padding-left:0}
+@media print{.top,.toggle,.back{display:none}body{background:#fff}main{padding:0}}
+.tiles{list-style:none;padding:0;margin:24px 0}.tiles li{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:6px}.tiles a{font-size:19px}
+</style></head><body><header class="top"><a class="brand" href="index.html">Rohit Gollarahalli</a><nav><a href="projects.html">Projects</a><a href="writing.html">Writing</a><a href="about.html">About</a><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a></nav></header><main><h1>Projects</h1>
+<ul>
+<li><b><a href="https://github.com/rohitgollarahalli/mcpx">mcpx</a></b>: an open-source security gateway and scanner for MCP servers. <code>mcpx scan</code> reads your MCP configs and flags hidden Unicode, prompt injection, tool shadowing and data exfiltration. The gateway adds auth, per-tool policy, rate limits, an audit log and tool-change detection. One binary, one YAML file, MIT. <a href="posts/2026-12-13-i-pointed-a-scanner-at-two-malicious-mcp-servers.html">Read the write-up</a></li>
+<li><b><a href="https://github.com/rohitgollarahalli/querywise">querywise</a></b>: an AI-powered terminal database client in Rust that runs fully offline with Ollama.</li>
+<li><b><a href="https://github.com/rohitgollarahalli/claude-skills">claude-skills</a></b>: a curated set of Agent Skills for software engineering and product work.</li>
+</ul>
+
+<h2>Open source contributions</h2>
+<p class="meta">Merged pull requests, linked to the PR.</p>
+<ul>
+<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/130">cisco-ai-defense/skill-scanner #130</a>: fixed a dataflow fixpoint that did not converge on large files (June 2026).</li>
+<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/128">cisco-ai-defense/skill-scanner #128</a>: discover symlinked skill directories in recursive scans (June 2026).</li>
+<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/118">cisco-ai-defense/skill-scanner #118</a>: emit scan-root-relative artifact URIs in SARIF output (June 2026).</li>
+<li><a href="https://github.com/stylelint/stylelint/pull/8468">stylelint/stylelint #8468</a>: fixed <code>custom-property-pattern</code> false negatives for <code>@property</code> preludes (March 2025).</li>
+</ul>
+
+</main></body></html>
