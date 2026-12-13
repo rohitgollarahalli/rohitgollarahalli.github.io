@@ -22,3 +22,8 @@ body[data-v="tl"] .em,body[data-v="em"] .tl{display:none}
 .tech{font-size:14px}.skills{list-style:none;padding-left:0}
 @media print{.top,.toggle,.back{display:none}body{background:#fff}main{padding:0}}
 .tiles{list-style:none;padding:0;margin:24px 0}.tiles li{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:6px}.tiles a{font-size:19px}
+
+.icons{display:flex;gap:16px;margin:18px 0}.icons a{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;color:var(--fg);transition:all .15s}.icons a:hover{background:var(--link);color:var(--bg);border-color:var(--link);transform:translateY(-2px)}.icons svg{width:19px;height:19px;fill:currentColor}
+footer{max-width:760px;margin:0 auto;padding:0 22px 50px;border-top:1px solid var(--line)}footer .icons{margin:22px 0 8px}footer p.meta{margin:0}
+.top nav a{padding:4px 2px}.top nav a:hover{border-bottom:2px solid var(--link)}h1{letter-spacing:-.4px}
+.tiles li{transition:transform .15s,border-color .15s}.tiles li:hover{transform:translateY(-2px);border-color:var(--link)}
