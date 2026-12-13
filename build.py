@@ -31,24 +31,28 @@ def parse(p):
         k,v=l.split(':',1); fm[k.strip()]=v.strip()
     fm['body']=m.group(2).strip(); fm['slug']=p.stem; return fm
 CSS=open(ROOT/'style.css').read()
-NAV='<header class="top"><a class="brand" href="{r}index.html">Rohit Gollarahalli</a><nav><a href="{r}projects.html">Projects</a><a href="{r}writing.html">Writing</a><a href="{r}about.html">About</a></nav></header>'
 ICON={
 'mail':'<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.3 2 7.7 6 7.7-6H4.3zM4 9.2V17h16V9.2l-8 6.2-8-6.2z"/></svg>',
 'github':'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.7 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.3.7.9.7 1.900v2.800c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
 'linkedin':'<svg viewBox="0 0 24 24"><path d="M4.500 3a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600zM3 8.500h3V21H3V8.500zm5 0h2.900v1.700c.5-.9 1.700-2 3.600-2 3.500 0 4.200 2.300 4.200 5.300V21h-3v-6.600c0-1.600 0-3.500-2.200-3.500s-2.500 1.700-2.500 3.400V21H8V8.500z"/></svg>',
 'x':'<svg viewBox="0 0 24 24"><path d="M17.800 3h3l-6.600 7.600L22 21h-6.100l-4.800-6.300L5.600 21h-3l7.100-8.100L2.200 3h6.200l4.300 5.700L17.800 3zm-1.100 16.200h1.700L7.400 4.700H5.600l11.100 14.500z"/></svg>'}
 LINKS=[('mail','Email','mailto:rohit.gollarahalli@gmail.com'),('github','GitHub','https://github.com/rohitgollarahalli'),('linkedin','LinkedIn','https://www.linkedin.com/in/rohitgollarahalli/'),('x','X','https://x.com/sedZeplinn')]
-def icons(): return '<p class="icons">'+''.join(f'<a href="{u}" aria-label="{n}" title="{n}">{ICON[k]}</a>' for k,n,u in LINKS)+'</p>'
+def icons(): return '<p class="icons">'+''.join(f'<a href="{u}">{ICON[k]} {n}</a>' for k,n,u in LINKS if k!='mail')+'</p>'
+def navbar(r):
+    pj=[('mcpx','https://github.com/rohitgollarahalli/mcpx'),('querywise','https://github.com/rohitgollarahalli/querywise'),('claude-skills','https://github.com/rohitgollarahalli/claude-skills'),('Open source contributions',r+'projects.html#open-source')]
+    wr=[(p['title'],r+'posts/'+p['slug']+'.html') for p in posts]
+    def dd(label,href,items): return f'<div class="dd"><a href="{href}" class="dl">{label}</a><div class="menu">'+''.join(f'<a href="{u}">{esc(t)}</a>' for t,u in items)+'</div></div>'
+    return '<header class="top"><a class="brand" href="'+r+'index.html">Rohit Gollarahalli</a><nav>'+dd('Projects',r+'projects.html',pj)+dd('Writing',r+'writing.html',wr)+'<a href="'+r+'about.html">About</a><a href="'+r+'contact.html">'+ICON['mail']+' Contact</a></nav></header>'
 def page(title,body,desc='',r=''):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><style>{CSS}</style></head><body>{NAV.format(r=r)}<main>{body}</main><footer>{icons()}<p class="meta">&copy; 2026 Rohit Gollarahalli &middot; Toronto</p></footer></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><style>{CSS}</style></head><body>{navbar(r)}<main>{body}</main><footer>{icons()}<p class="meta">&copy; 2026 Rohit Gollarahalli &middot; Toronto &middot; Built with a small Python script &middot; Hosted on GitHub Pages</p></footer></body></html>'''
 posts=sorted([parse(p) for p in (ROOT/'posts').glob('*.md')],key=lambda x:x['date'],reverse=True)
 tagcls={'AI security':'sec','Open source':'oss','Math':'math','Agents':'agents','Policy':'pol'}
 def pill(t): return f'<span class="pill {tagcls.get(t.strip(),"x")}">{esc(t.strip())}</span>'
 home=open(ROOT/'home.html').read()
 items=''.join(f'<li><a href="posts/{p["slug"]}.html"><b>{esc(p["title"])}</b></a> {"".join(pill(t) for t in p["tags"].split(","))}<br><span class="meta">{p["date"]}</span></li>' for p in posts)
 (OUT/'posts').mkdir(parents=True,exist_ok=True)
-(OUT/'index.html').write_text(page('Rohit Gollarahalli',home.replace('{{ICONS}}',icons()),'Rohit Gollarahalli: engineering lead and developer of mcpx, Toronto.'))
-for nm,ttl in [('projects','Projects'),('writing','Writing'),('about','About')]:
+(OUT/'index.html').write_text(page('Rohit Gollarahalli',home.replace('{{POSTS}}',items),'Rohit Gollarahalli: engineering lead and developer of mcpx, Toronto.'))
+for nm,ttl in [('projects','Projects'),('writing','Writing'),('about','About'),('contact','Contact')]:
     t=open(ROOT/(nm+'.html')).read().replace('{{POSTS}}',items).replace('{{ICONS}}',icons())
     (OUT/(nm+'.html')).write_text(page(ttl+' · Rohit Gollarahalli',t,ttl))
 for p in posts:
