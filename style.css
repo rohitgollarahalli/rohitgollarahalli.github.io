@@ -15,3 +15,4 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 .top .brand{font-weight:700;color:var(--fg);border:0}.top nav a{margin-left:18px;font:15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--mut);border:0}.top nav a:hover{color:var(--link)}
 @media(max-width:560px){.top nav a{margin:0 14px 0 0}.top{padding:10px 16px}}
 img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+h3{font-size:18px;margin:22px 0 4px}h3 .meta{font-weight:400;font-size:14.5px;display:block}
