@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume · Rohit Gollarahalli</title><meta name="description" content="Resume: Rohit Gollarahalli, engineering lead, Toronto."><style>/* old-paper theme */
+:root{--bg:#f3ead3;--fg:#2e2416;--mut:#6f6048;--link:#8a3b12;--line:#d6c7a4;--code:#eadfc2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif}
+main{max-width:760px;margin:0 auto;padding:44px 22px 90px}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(138,59,18,.28)}a:hover{border-bottom-color:var(--link)}
+h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.3px}h2{font-size:22px;margin:36px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#5b3a1c;font-weight:700}
+.meta{color:var(--mut);font-size:15px}.sub{color:var(--mut);margin:0 0 6px}
+ul{padding-left:22px}li{margin:9px 0}code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Menlo,Consolas,monospace}
+.pill{display:inline-block;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:1px 8px;border-radius:999px;border:1px solid;margin-left:4px;background:rgba(255,255,255,.35)}
+.pill.sec{color:#9b2c22;border-color:#d9a79f}.pill.oss{color:#2d6a43;border-color:#a8c7b0}.pill.math{color:#5d3a8c;border-color:#c4b2dc}.pill.agents{color:#8a5200;border-color:#dcc08b}.pill.pol{color:#1f5f7d;border-color:#a3c5d3}.pill.x{color:var(--mut);border-color:var(--line)}
+.links a{margin-right:16px}.back{margin:0 0 18px}
+
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .brand{font-weight:700;color:var(--fg);border:0}.top nav a{margin-left:18px;font:15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--mut);border:0}.top nav a:hover{color:var(--link)}
+@media(max-width:560px){.top nav a{margin:0 14px 0 0}.top{padding:10px 16px}}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+h3{font-size:18px;margin:22px 0 4px}h3 .meta{font-weight:400;font-size:14.5px;display:block}
+
+.toggle{margin:18px 0 4px}.toggle button{font:14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin-left:8px;padding:5px 14px;border:1px solid var(--link);background:transparent;color:var(--link);border-radius:999px;cursor:pointer}.toggle button.on{background:var(--link);color:var(--bg)}
+body[data-v="tl"] .em,body[data-v="em"] .tl{display:none}
+.tech{font-size:14px}.skills{list-style:none;padding-left:0}
+@media print{.top,.toggle,.back{display:none}body{background:#fff}main{padding:0}}
+</style></head><body><header class="top"><a class="brand" href="index.html">Rohit Gollarahalli</a><nav><a href="index.html#projects">Projects</a><a href="index.html#open-source">Open source</a><a href="index.html#writing">Writing</a><a href="resume.html">Resume</a><a href="index.html#beyond">Beyond code</a><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a></nav></header><main><p class="back"><a href="index.html">&larr; Rohit Gollarahalli</a></p>
+<h1>Rohit Gollarahalli</h1>
+<p class="sub">Engineering lead &middot; Toronto, Canada</p>
+<p class="links meta"><a href="https://www.linkedin.com/in/rohitgollarahalli/">LinkedIn</a><a href="https://github.com/rohitgollarahalli">GitHub</a></p>
+
+<p>Engineering lead with 10+ years of full-stack experience across healthcare, fleet management, advertising and automotive. 4+ years leading teams of up to 5 engineers as a player-coach: hiring, interviews, mentoring 14+ engineers and co-ops, sprint planning, stakeholder management and on-call.</p>
+
+<div class="toggle" role="group" aria-label="Resume emphasis">
+<span class="meta">Emphasis:</span>
+<button data-v="tl" class="on">Tech Lead</button><button data-v="em">Engineering Manager</button>
+</div>
+
+<h2>Experience</h2>
+
+<h3>Geotab <span class="meta">Technical Lead / Senior Software Developer &middot; Oct 2025 &ndash; present &middot; Toronto</span></h3>
+<p class="meta">Fuel and energy team.</p>
+<ul>
+<li>Technically leads a 5-engineer team as final reviewer and accountable owner, in a flat team structure; leads epics.</li>
+<li class="em">Runs sprint ceremonies and epic planning (1&ndash;5 star estimation framework) and releases across EVSA and MyGeotab. Conducts interviews and mentors developers and co-ops.</li>
+<li>Delivered the Electric Vehicle Sustainability Assessment (EVSA): BigQuery simulation pipelines over trip data for 1M+ vehicles daily (tens of millions of rows a month) to score EV-replacement candidates. Led the migration from Python to C# with zero production disruption.</li>
+<li class="tl">Drove Charge Infrastructure Planning (CIP), an EVSA extension modelling charging-station needs and per-facility power demand. Architected the React/TypeScript front end and C# services on PostgreSQL.</li>
+<li class="tl">Improved MyGeotab Asset Utilization and Asset Lifecycle Planning (2M+ tracked devices daily in the US), flagging over- and under-used vehicles for right-sizing. Currently building an EV Performance page.</li>
+<li class="tl">Overhauled legacy access permissions on high-traffic endpoints (about 25M requests a week).</li>
+<li>System Sheriff (on-call lead): Grafana, Sentry and Superset monitoring; zero unplanned downtime in CONUS and FedRAMP environments.</li>
+<li>Champions AI-assisted development: the team builds agentic workflows with reusable agent skills adopted across the team.</li>
+</ul>
+<p class="meta tech">Python, C#, .NET, React, TypeScript, PostgreSQL, Azure, PyMaaS, ADTS, BigQuery, Grafana, Sentry, Superset</p>
+
+<h3>Altice USA (now Optimum) <span class="meta">Senior Software Engineer / Team Lead &middot; Sep 2021 &ndash; Aug 2025</span></h3>
+<p class="meta">Optimum Media division (formerly a4): separate linear, digital and reporting ad platforms, later the national side.</p>
+<ul>
+<li>Led a 4-engineer team building reusable React/TypeScript and Storybook analytics modules adopted by 5 product teams.</li>
+<li class="em">Mentored 8 Waterloo co-ops and 6 developers.</li>
+<li>Worked with 20+ stakeholders in quarterly planning. Member of the architecture team for 3+ years.</li>
+<li class="tl">Built Auth0 role-based access control with microfrontends across 4 ad platforms, covering 100k+ permission combinations for account executives, managers and sales teams.</li>
+<li class="tl">Upgraded to React 18 and .NET 7; GraphQL; 85%+ test coverage.</li>
+<li class="tl">Airflow ETL pipelines, later migrated to Azure Data Factory. Kubernetes CI/CD with semantic release.</li>
+</ul>
+
+<h3>Cox Automotive <span class="meta">Software Engineer &middot; Feb 2019 &ndash; Sep 2021</span></h3>
+<ul>
+<li>Built credit-calculation and lender integrations for 30+ lenders.</li>
+<li class="tl">AWS microservices processing 1M+ vehicle sales a month; moved 10 microservices to the cloud.</li>
+<li class="em">Ran technical interviews, onboarded 8+ developers and led 15+ Community of Practice workshops.</li>
+<li>Introduced a root-cause-analysis process that cut incident response time by 35%.</li>
+<li class="tl">Veracode and SonarQube adoption cut vulnerabilities by 30%.</li>
+</ul>
+
+<h3>University Health Network <span class="meta">Co-op .NET Developer &middot; Sep &ndash; Dec 2018</span></h3>
+<ul><li>Built an ASP.NET Core Razor Pages scheduling app for 7,000+ nursing staff in 3 months.</li></ul>
+
+<h3>Healthasyst, Bangalore <span class="meta">Software Engineer &middot; Jul 2014 &ndash; Aug 2017</span></h3>
+<ul>
+<li>Built 7+ healthcare apps processing 700k+ claims a day, across 8 teams in 4 locations.</li>
+<li class="tl">REST APIs for member and provider payments; WCF and Mirth Connect EDI 835 integration.</li>
+<li>HIPAA-compliant patient app.</li>
+</ul>
+
+<h2>Projects and open source</h2>
+<ul>
+<li><a href="https://github.com/rohitgollarahalli/mcpx">mcpx</a>: MCP security gateway in Go (auth, rate limiting, audit logging).</li>
+<li>Contributor to <a href="https://github.com/cisco-ai-defense/skill-scanner">cisco-ai-defense/skill-scanner</a> (2.4k+ stars).</li>
+<li>Stylelint fix (11.5k+ stars) for Houdini <code>@property</code> detection.</li>
+<li><a href="https://github.com/rohitgollarahalli/querywise">querywise</a>: AI terminal database client in Rust.</li>
+<li>Academic NLP text-classifier chatbot (Dalhousie).</li>
+</ul>
+
+<h2>Education and certifications</h2>
+<ul>
+<li>Master of Applied Computer Science, Dalhousie University, 2018</li>
+<li>BE Information Science, VTU Bangalore, 2014</li>
+<li>Google Project Management certificate (2025)</li>
+<li>Google Data Analytics certificate (2025)</li>
+</ul>
+
+<h2>Skills</h2>
+<ul class="skills">
+<li><b>Leadership and delivery:</b> team leadership, hiring and interviewing, mentoring, sprint and epic planning, stakeholder management, on-call</li>
+<li><b>Languages:</b> Python, C#, TypeScript, Go, Rust</li>
+<li><b>Frontend:</b> React, TypeScript, Storybook, microfrontends, GraphQL</li>
+<li><b>Cloud:</b> AWS, Azure</li>
+<li><b>Databases:</b> PostgreSQL, Redis, SQL Server, MySQL, SQLite, Oracle, DB2, Cosmos DB</li>
+<li><b>DevOps and observability:</b> Docker, Kubernetes, GitHub Actions, Airflow, Grafana, Sentry, Superset, Splunk</li>
+<li><b>AI/ML:</b> NLP, GenAI-assisted development, agent skills, MCP tooling</li>
+<li><b>Compliance:</b> FedRAMP, CONUS, HIPAA</li>
+</ul>
+
+<h2>Contact</h2>
+<p class="links"><a href="https://www.linkedin.com/in/rohitgollarahalli/">LinkedIn</a><a href="https://github.com/rohitgollarahalli">GitHub</a></p>
+
+<script>
+(function(){var b=document.querySelectorAll('.toggle button');function set(v){document.body.dataset.v=v;b.forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});try{history.replaceState(null,'','#'+v)}catch(e){}}
+b.forEach(function(x){x.onclick=function(){set(x.dataset.v)}});set(location.hash==='#em'?'em':'tl');})();
+</script>
+</main></body></html>

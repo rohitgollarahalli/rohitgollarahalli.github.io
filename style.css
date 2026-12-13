@@ -16,3 +16,8 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 @media(max-width:560px){.top nav a{margin:0 14px 0 0}.top{padding:10px 16px}}
 img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
 h3{font-size:18px;margin:22px 0 4px}h3 .meta{font-weight:400;font-size:14.5px;display:block}
+
+.toggle{margin:18px 0 4px}.toggle button{font:14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin-left:8px;padding:5px 14px;border:1px solid var(--link);background:transparent;color:var(--link);border-radius:999px;cursor:pointer}.toggle button.on{background:var(--link);color:var(--bg)}
+body[data-v="tl"] .em,body[data-v="em"] .tl{display:none}
+.tech{font-size:14px}.skills{list-style:none;padding-left:0}
+@media print{.top,.toggle,.back{display:none}body{background:#fff}main{padding:0}}
