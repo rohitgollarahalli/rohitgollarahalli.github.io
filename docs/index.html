@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rohit Gollarahalli</title><meta name="description" content="Rohit Gollarahalli: software engineer building MCP security tools."><style>/* old-paper theme */
+:root{--bg:#f3ead3;--fg:#2e2416;--mut:#6f6048;--link:#8a3b12;--line:#d6c7a4;--code:#eadfc2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif}
+main{max-width:760px;margin:0 auto;padding:44px 22px 90px}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(138,59,18,.28)}a:hover{border-bottom-color:var(--link)}
+h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.3px}h2{font-size:22px;margin:36px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#5b3a1c;font-weight:700}
+.meta{color:var(--mut);font-size:15px}.sub{color:var(--mut);margin:0 0 6px}
+ul{padding-left:22px}li{margin:9px 0}code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Menlo,Consolas,monospace}
+.pill{display:inline-block;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:1px 8px;border-radius:999px;border:1px solid;margin-left:4px;background:rgba(255,255,255,.35)}
+.pill.sec{color:#9b2c22;border-color:#d9a79f}.pill.oss{color:#2d6a43;border-color:#a8c7b0}.pill.math{color:#5d3a8c;border-color:#c4b2dc}.pill.agents{color:#8a5200;border-color:#dcc08b}.pill.pol{color:#1f5f7d;border-color:#a3c5d3}.pill.x{color:var(--mut);border-color:var(--line)}
+.links a{margin-right:16px}.back{margin:0 0 18px}
+</style></head><body><main><h1>Rohit Gollarahalli</h1>
+<p class="sub">Toronto, Canada</p>
+<p class="links meta"><a href="https://github.com/rohitgollarahalli">GitHub</a><a href="https://x.com/sedZeplinn">X</a><a href="https://www.linkedin.com/in/rohitgollarahalli/">LinkedIn</a><a href="mailto:rohit.gollarahalli@gmail.com">Email</a></p>
+
+<h2>About</h2>
+<p>I build small developer tools: single binaries over clusters, clear docs over clever code, things you can run in five minutes. I work in Go, Rust and Python, and lately on security for the Model Context Protocol (MCP) ecosystem.</p>
+<p>I'm always glad to hear from people working on agent security. Email me or find me on X.</p>
+
+<h2>Projects</h2>
+<ul>
+<li><b><a href="https://github.com/rohitgollarahalli/mcpx">mcpx</a></b>: an open-source security gateway and scanner for MCP servers. <code>mcpx scan</code> reads your MCP configs and flags hidden Unicode, prompt injection, tool shadowing and data exfiltration. The gateway adds auth, per-tool policy, rate limits, an audit log and tool-change detection. One binary, one YAML file, MIT. <a href="posts/2026-12-13-introducing-mcpx.html">Read more</a></li>
+<li><b><a href="https://github.com/rohitgollarahalli/querywise">querywise</a></b>: an AI-powered terminal database client in Rust that runs fully offline with Ollama.</li>
+<li><b><a href="https://github.com/rohitgollarahalli/claude-skills">claude-skills</a></b>: a curated set of Agent Skills for software engineering and product work.</li>
+</ul>
+
+<h2>Open source contributions</h2>
+<p class="meta">Merged pull requests, linked to the PR.</p>
+<ul>
+<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/130">cisco-ai-defense/skill-scanner #130</a>: fixed a dataflow fixpoint that did not converge on large files (June 2026).</li>
+<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/128">cisco-ai-defense/skill-scanner #128</a>: discover symlinked skill directories in recursive scans (June 2026).</li>
+<li><a href="https://github.com/cisco-ai-defense/skill-scanner/pull/118">cisco-ai-defense/skill-scanner #118</a>: emit scan-root-relative artifact URIs in SARIF output (June 2026).</li>
+<li><a href="https://github.com/stylelint/stylelint/pull/8468">stylelint/stylelint #8468</a>: fixed <code>custom-property-pattern</code> false negatives for <code>@property</code> preludes (March 2025).</li>
+</ul>
+
+<h2>Writing</h2>
+<p class="meta">Posts from X, with the original linked at the bottom of each.</p>
+<ul><li><a href="posts/2026-12-13-introducing-mcpx.html"><b>Introducing mcpx</b></a> <span class="pill sec">AI security</span><span class="pill oss">Open source</span><br><span class="meta">2026-12-13</span></li><li><a href="posts/2026-12-13-checkpoint-forensics.html"><b>Where the Blackwell chips are: a take on Will DePue's update</b></a> <span class="pill sec">AI security</span><span class="pill pol">Policy</span><br><span class="meta">2026-12-13</span></li><li><a href="posts/2026-12-13-google-pauses-mercor.html"><b>Google pauses its work with Mercor</b></a> <span class="pill pol">Policy</span><span class="pill agents">Agents</span><br><span class="meta">2026-12-13</span></li><li><a href="posts/2026-12-13-riemann-hypothesis.html"><b>The Riemann hypothesis, in plain words</b></a> <span class="pill math">Math</span><span class="pill agents">Agents</span><br><span class="meta">2026-12-13</span></li><li><a href="posts/2026-12-13-always-on-agents.html"><b>Anthropic's guide to always-on agents</b></a> <span class="pill agents">Agents</span><span class="pill sec">AI security</span><br><span class="meta">2026-12-13</span></li></ul>
+</main></body></html>

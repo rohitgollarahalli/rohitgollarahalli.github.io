@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introducing mcpx · Rohit Gollarahalli</title><meta name="description" content="Introducing mcpx"><style>/* old-paper theme */
+:root{--bg:#f3ead3;--fg:#2e2416;--mut:#6f6048;--link:#8a3b12;--line:#d6c7a4;--code:#eadfc2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif}
+main{max-width:760px;margin:0 auto;padding:44px 22px 90px}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(138,59,18,.28)}a:hover{border-bottom-color:var(--link)}
+h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.3px}h2{font-size:22px;margin:36px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#5b3a1c;font-weight:700}
+.meta{color:var(--mut);font-size:15px}.sub{color:var(--mut);margin:0 0 6px}
+ul{padding-left:22px}li{margin:9px 0}code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Menlo,Consolas,monospace}
+.pill{display:inline-block;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:1px 8px;border-radius:999px;border:1px solid;margin-left:4px;background:rgba(255,255,255,.35)}
+.pill.sec{color:#9b2c22;border-color:#d9a79f}.pill.oss{color:#2d6a43;border-color:#a8c7b0}.pill.math{color:#5d3a8c;border-color:#c4b2dc}.pill.agents{color:#8a5200;border-color:#dcc08b}.pill.pol{color:#1f5f7d;border-color:#a3c5d3}.pill.x{color:var(--mut);border-color:var(--line)}
+.links a{margin-right:16px}.back{margin:0 0 18px}
+</style></head><body><main><p class="back"><a href="../index.html">&larr; Rohit Gollarahalli</a></p><h1>Introducing mcpx</h1><p class="meta">2026-12-13 &middot; <span class="pill sec">AI security</span><span class="pill oss">Open source</span></p><p>Your AI assistant can read your files, query your database and call your APIs. By default, any client that connects to an MCP server can call any tool, with any input, as often as it likes.</p>
+<p>I built mcpx to put a lock on that, without running new infrastructure: one binary, one YAML file.</p>
+<p>What it does:</p>
+<ul><li>Auth: only clients with a valid token, API key or OAuth JWT get in</li><li>Policy: you pick which tools each client may call, and with which arguments</li><li>Rate limits: global and per tool</li><li>Audit log: who called what, and whether it was allowed</li><li>Tool integrity: it notices when a server quietly changes a tool you already approved</li></ul>
+<p>Not sure your servers are safe? <code>mcpx scan</code> reads the MCP configs on your machine (Claude, Cursor, VS Code and more) and flags hidden Unicode, prompt injection, tool shadowing and data exfiltration. I pointed it at two MCP servers I built to be malicious, and it caught all four without ever calling a tool.</p>
+<p>Open source (MIT), written in Go.</p>
+<p>The write-up, with the real scan output: <a href="https://x.com/sedZeplinn/status/2131954589477855740">https://x.com/sedZeplinn/status/2131954589477855740</a> Repo and install: <a href="https://github.com/rohitgollarahalli/mcpx">https://github.com/rohitgollarahalli/mcpx</a></p><p class="meta">Originally posted on X: <a href="https://x.com/sedZeplinn/status/2131957685423575439">https://x.com/sedZeplinn/status/2131957685423575439</a></p></main></body></html>
