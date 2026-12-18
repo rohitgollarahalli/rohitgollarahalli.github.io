@@ -39,3 +39,5 @@ footer .icons{gap:20px;flex-wrap:wrap;margin:22px 0 10px}footer .icons a{width:a
 .xp h2{margin-bottom:2px}.xp h2+.meta{margin-top:0}
 .xp h2{display:flex;align-items:center;gap:12px}.xp .logo{height:28px;width:auto;max-width:150px;object-fit:contain}.xp h2 .meta{font-size:15px;font-weight:400}
 .xp .logo{border:0;border-radius:0}
+.xp .logo-inv{filter:invert(1)}.xp img[src$="healthasyst.png"]{mix-blend-mode:multiply}.edu p{display:flex;align-items:center;gap:14px;margin:14px 0}.edu .logo{height:34px;width:auto;max-width:130px;border:0;border-radius:0}.edu .logo-seal{height:46px}
+.xp h2 .logo-inv{height:56px;max-width:none;margin:-14px -10px}
