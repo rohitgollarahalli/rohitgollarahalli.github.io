@@ -6,15 +6,22 @@ def esc(s): return html.escape(s, quote=False)
 def inline(s):
     s=esc(s)
     s=re.sub(r'`([^`]+)`',r'<code>\1</code>',s)
-    s=re.sub(r'(https?://[^\s<]+[^\s<.,;:)])',r'<a href="\1">\1</a>',s)
+    s=re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)',r'<a href="\2">\1</a>',s)
+    s=re.sub(r'(?<!")(https?://[^\s<]+[^\s<.,;:)])',r'<a href="\1">\1</a>',s)
     return s
 def md(body):
-    out=[];para=[];lst=[]
+    out=[];para=[];lst=[];code=None
     def flush():
         nonlocal para,lst
         if para: out.append('<p>'+inline(' '.join(para))+'</p>'); para=[]
         if lst: out.append('<ul>'+''.join('<li>'+inline(x)+'</li>' for x in lst)+'</ul>'); lst=[]
     for ln in body.split('\n'):
+        if code is not None:
+            if ln.startswith('```'): out.append('<pre><code>'+esc('\n'.join(code))+'</code></pre>'); code=None
+            else: code.append(ln)
+            continue
+        if ln.startswith('```'): flush(); code=[]; continue
+        if ln.startswith('> '): flush(); out.append('<blockquote><p>'+inline(ln[2:])+'</p></blockquote>'); continue
         if not ln.strip(): flush(); continue
         if ln.startswith('## '): flush(); out.append('<h2>'+inline(ln[3:])+'</h2>'); continue
         m=re.match(r'!\[(.*?)\]\((.*?)\)$',ln.strip())
@@ -56,7 +63,7 @@ for nm,ttl in [('experience','Experience'),('projects','Projects'),('writing','W
     t=open(ROOT/(nm+'.html')).read().replace('{{POSTS}}',items).replace('{{ICONS}}',icons())
     (OUT/(nm+'.html')).write_text(page(ttl+' · Rohit Gollarahalli',t,ttl))
 for p in posts:
-    b=f'<p class="back"><a href="../index.html">&larr; Rohit Gollarahalli</a></p><h1>{esc(p["title"])}</h1><p class="meta">{p["date"]} &middot; {"".join(pill(t) for t in p["tags"].split(","))}</p>{md(p["body"])}<p class="meta">Also on X: <a href="{p["source"]}">{p["source"]}</a></p>'
+    b=f'<p class="back"><a href="../index.html">&larr; Rohit Gollarahalli</a></p><h1>{esc(p["title"])}</h1><p class="meta">{p["date"]} &middot; {"".join(pill(t) for t in p["tags"].split(","))}</p>{md(p["body"])}{('<p class="meta">Also on X: <a href="'+p["source"]+'">'+p["source"]+'</a></p>') if p.get("source") else ""}'
     (OUT/'posts'/f'{p["slug"]}.html').write_text(page(p['title']+' · Rohit Gollarahalli',b,p['title'],'../'))
 import shutil; shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
 print('built',len(posts),'posts')
