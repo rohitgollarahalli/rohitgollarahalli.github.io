@@ -1,6 +1,6 @@
 ---
 title: October 2026: Cloudflare's AI answered with someone else's prompt, and every check said 200 OK
-date: 2026-12-29
+date: 2026-10-31
 tags: AI infrastructure, Security
 ---
 On October 26, 2026, Cloudflare published a postmortem about an incident that had ended six weeks earlier. For about two weeks, some customers of the GLM-5.3 model on Workers AI got answers that contained pieces of other customers' recent requests. Cloudflare counted [155 affected responses](https://blog.cloudflare.com/kv-cache-exposure-remediation/). Every one was a reply to a prompt longer than 681,280 tokens.

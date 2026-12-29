@@ -1,6 +1,6 @@
 ---
 title: June 2026: A day-old AI model found a way to print unlimited Zcash
-date: 2026-12-29
+date: 2026-06-30
 tags: AI security, Crypto
 ---
 Anthropic released Opus 4.8 on May 28, 2026. The next day a security engineer named Taylor Hornby pointed it at Zcash's privacy pool and found a counterfeiting bug that had been live since May 2022. The [Zcash community write-up](https://forum.zcashcommunity.com/t/the-orchard-counterfeiting-vulnerability-and-next-steps/56015), which Hornby co-authored with Zooko Wilcox and Jason McGee, says it "could have been exploited to undetectably create an unlimited amount of counterfeit ZEC" in the Orchard shielded pool.
