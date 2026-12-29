@@ -49,7 +49,7 @@ def navbar(r):
     pj=[('mcpx','https://github.com/rohitgollarahalli/mcpx'),('Lisa','https://github.com/rohitgollarahalli/lisa'),('querywise','https://github.com/rohitgollarahalli/querywise'),('claude-skills','https://github.com/rohitgollarahalli/claude-skills'),('Open source contributions',r+'projects.html#open-source')]
     wr=[(p['title'],r+'posts/'+p['slug']+'.html') for p in posts[:5]]+[('All writing →',r+'writing.html')]
     def dd(label,href,items): return f'<div class="dd"><a href="{href}" class="dl">{label}</a><div class="menu">'+''.join(f'<a href="{u}">{esc(t)}</a>' for t,u in items)+'</div></div>'
-    return '<header class="top"><a class="brand" href="'+r+'index.html">Rohit Gollarahalli</a><nav>'+dd('Projects',r+'projects.html',pj)+dd('Writing',r+'writing.html',wr)+'<a href="'+r+'contact.html">'+ICON['mail']+' Contact</a></nav></header>'
+    return '<header class="top"><a class="brand" href="'+r+'index.html">Rohit Gollarahalli</a><nav>'+dd('Projects',r+'projects.html',pj)+dd('Writing',r+'writing.html',wr)+'<a href="'+r+'resume.html">Resume</a><a href="'+r+'contact.html">'+ICON['mail']+' Contact</a></nav></header>'
 def page(title,body,desc='',r=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><style>{CSS}</style></head><body>{navbar(r)}<main>{body}</main><footer>{icons()}<p class="meta">&copy; 2026 Rohit Gollarahalli &middot; Toronto &middot; Built with a small Python script &middot; Hosted on GitHub Pages</p></footer></body></html>'''
 posts=sorted([parse(p) for p in (ROOT/'posts').glob('*.md')],key=lambda x:(x['date'],x['slug']),reverse=True)
@@ -59,7 +59,7 @@ home=open(ROOT/'home.html').read()
 items=''.join(f'<li><a href="posts/{p["slug"]}.html"><b>{esc(p["title"])}</b></a> {"".join(pill(t) for t in p["tags"].split(","))}<br><span class="meta">{p["date"]}</span></li>' for p in posts)
 (OUT/'posts').mkdir(parents=True,exist_ok=True)
 (OUT/'index.html').write_text(page('Rohit Gollarahalli',home.replace('{{POSTS}}',items),'Rohit Gollarahalli: technical lead in Toronto, building open-source tools for AI-agent security.'))
-for nm,ttl in [('projects','Projects'),('writing','Writing'),('contact','Contact')]:
+for nm,ttl in [('projects','Projects'),('writing','Writing'),('resume','Resume'),('contact','Contact')]:
     t=open(ROOT/(nm+'.html')).read().replace('{{POSTS}}',items).replace('{{ICONS}}',icons())
     (OUT/(nm+'.html')).write_text(page(ttl+' · Rohit Gollarahalli',t,ttl))
 for p in posts:
