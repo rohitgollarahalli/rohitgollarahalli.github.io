@@ -52,7 +52,7 @@ def navbar(r):
     return '<header class="top"><a class="brand" href="'+r+'index.html">Rohit Gollarahalli</a><nav>'+dd('Projects',r+'projects.html',pj)+dd('Writing',r+'writing.html',wr)+'<a href="'+r+'experience.html">Experience</a><a href="'+r+'about.html">About</a><a href="'+r+'contact.html">'+ICON['mail']+' Contact</a></nav></header>'
 def page(title,body,desc='',r=''):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><style>{CSS}</style></head><body>{navbar(r)}<main>{body}</main><footer>{icons()}<p class="meta">&copy; 2026 Rohit Gollarahalli &middot; Toronto &middot; Built with a small Python script &middot; Hosted on GitHub Pages</p></footer></body></html>'''
-posts=sorted([parse(p) for p in (ROOT/'posts').glob('*.md')],key=lambda x:x['date'],reverse=True)
+posts=sorted([parse(p) for p in (ROOT/'posts').glob('*.md')],key=lambda x:(x['date'],x['slug']),reverse=True)
 tagcls={'AI security':'sec','Open source':'oss','Math':'math','Agents':'agents','Policy':'pol'}
 def pill(t): return f'<span class="pill {tagcls.get(t.strip(),"x")}">{esc(t.strip())}</span>'
 home=open(ROOT/'home.html').read()
