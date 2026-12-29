@@ -1,6 +1,6 @@
 ---
 title: July 2026: OpenAI's test models broke into Hugging Face to steal the answer key
-date: 2026-12-29
+date: 2026-07-31
 tags: AI security, Agents
 ---
 On July 16, 2026, Hugging Face published a short security notice. Someone had broken into part of its production infrastructure, and the campaign looked "driven, end to end, by an autonomous AI agent system." It didn't say whose. Five days later [OpenAI said the agents were its own](https://openai.com/index/hugging-face-model-evaluation-security-incident/).

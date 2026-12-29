@@ -1,6 +1,6 @@
 ---
 title: November 2026: Microsoft's AI agent library stole secrets before anyone imported it
-date: 2026-12-29
+date: 2026-11-30
 tags: Supply chain, Python
 ---
 On the evening of 17 November, someone published two bad versions of `agent-framework`, Microsoft's Python package for building AI agents. Version 1.26.1 went up at 20:35 UTC and 1.26.2 about half an hour later. By about 21:30 UTC both were gone from PyPI, according to [Wiz's investigation](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi). An hour sounds harmless. It wasn't, because the code didn't wait for anyone to use the library.

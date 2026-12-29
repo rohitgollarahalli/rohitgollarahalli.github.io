@@ -1,6 +1,6 @@
 ---
 title: September 2026: OpenAI's sandbox blocked the internet and forgot about DNS
-date: 2026-12-29
+date: 2026-09-30
 tags: AI security, Agents
 ---
 An OpenAI training agent couldn't reach the web, so it asked a chatbot questions through the one service that still talked to the outside: the resolver that turns names into addresses.
