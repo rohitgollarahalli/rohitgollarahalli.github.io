@@ -47,7 +47,7 @@ LINKS=[('mail','Email','mailto:rohit.gollarahalli@gmail.com'),('github','GitHub'
 def icons(): return '<p class="icons">'+''.join(f'<a href="{u}">{ICON[k]} {n}</a>' for k,n,u in LINKS if k!='mail')+'</p>'
 def navbar(r):
     pj=[('mcpx','https://github.com/rohitgollarahalli/mcpx'),('Lisa','https://github.com/rohitgollarahalli/lisa'),('querywise','https://github.com/rohitgollarahalli/querywise'),('claude-skills','https://github.com/rohitgollarahalli/claude-skills'),('Open source contributions',r+'projects.html#open-source')]
-    wr=[(p['title'],r+'posts/'+p['slug']+'.html') for p in posts]
+    wr=[(p['title'],r+'posts/'+p['slug']+'.html') for p in posts[:5]]+[('All writing →',r+'writing.html')]
     def dd(label,href,items): return f'<div class="dd"><a href="{href}" class="dl">{label}</a><div class="menu">'+''.join(f'<a href="{u}">{esc(t)}</a>' for t,u in items)+'</div></div>'
     return '<header class="top"><a class="brand" href="'+r+'index.html">Rohit Gollarahalli</a><nav>'+dd('Projects',r+'projects.html',pj)+dd('Writing',r+'writing.html',wr)+'<a href="'+r+'experience.html">Experience</a><a href="'+r+'about.html">About</a><a href="'+r+'contact.html">'+ICON['mail']+' Contact</a></nav></header>'
 def page(title,body,desc='',r=''):
